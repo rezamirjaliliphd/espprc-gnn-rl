@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "espprc-gnn-rl"
+version = "0.1.0"
+description = "Research prototype: GNN-based REINFORCE heuristic for ESPPRC pricing."
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "tqdm>=4.65",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "scipy>=1.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
