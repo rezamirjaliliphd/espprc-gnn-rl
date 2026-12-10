@@ -1,0 +1,28 @@
+# progress.yml: this project's current state, read by Career-Hub.
+# Rules: every number under `claims` names `evidence` (a path in this repo,
+# or owner/repo:path) where it can be checked. Newest `log` entry first.
+# Maintained by the progress-report skill; hand edits are fine.
+schema: 1
+project: espprc-gnn-rl
+title: Learned path construction for ESPPRC pricing (GNN + REINFORCE)
+status: ongoing
+venue: research prototype (public repo)
+visibility: public
+updated: 2026-12-10
+next: Measure exact pricing time saved inside full column generation.
+claims:
+  - id: setup
+    text: Trained on synthetic ESPPRC instances (50 nodes, 2 resources) for 50 epochs, reproduced across 5 seeds on an A100 (about 7 minutes per run).
+    evidence: results/rerun-2026-12-02/RESULTS.md; seed*/run.log line 56
+    checked: 2026-12-10
+  - id: feasible
+    text: With multi-sample decoding, a feasible path on 100% of validation instances at every validation epoch, all 5 seeds.
+    evidence: results/rerun-2026-12-02/seed*/train_metrics.csv (val_sample_feasible_rate)
+    checked: 2026-12-10
+  - id: negative-rc
+    text: A negative reduced-cost column on 15 of 16 validation instances (94%) at the best validation epoch, every seed.
+    evidence: results/rerun-2026-12-02/seed*/train_metrics.csv (val_sample_negative_rate)
+    checked: 2026-12-10
+log:
+  - date: 2026-12-02
+    note: Five-seed re-run committed; replaced unverified README-era numbers.
